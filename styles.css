@@ -1,0 +1,207 @@
+/* Estilos inspirados na Netflix */
+:root {
+    --bg: #000;
+    --text: #fff;
+    --profile-bg: transparent;
+    --card-hover-bg: rgba(255, 255, 255, 0.08);
+    --accent: #e50914;
+}
+
+.light-theme {
+    --bg: #f5f5f5;
+    --text: #141414;
+    --profile-bg: transparent;
+    --card-hover-bg: rgba(0, 0, 0, 0.08);
+    --accent: #e50914;
+}
+
+body {
+    background-color: var(--bg); /* Define a cor de fundo do corpo */
+    color: var(--text); /* Define a cor do texto */
+    font-family: 'Helvetica Neue', Arial, sans-serif; /* Define a família de fontes, priorizando Helvetica Neue, com fallbacks */
+    margin: 0; /* Remove margens externas do corpo */
+    padding: 0; /* Remove preenchimento interno do corpo */
+    min-height: 100vh; /* Define a altura mínima como 100% da altura da viewport */
+}
+
+main {
+    display: flex; /* Define o layout como flexbox */
+    flex-direction: column; /* Organiza os itens filhos em uma coluna */
+    align-items: center; /* Centraliza os itens horizontalmente */
+    justify-content: center; /* Centraliza os itens verticalmente */
+    min-height: 100vh; /* Define a altura mínima como 100% da altura da viewport */
+    padding: 2rem; /* Adiciona preenchimento de 2rem em todos os lados */
+}
+
+header {
+    position: relative; /* Para posicionar filhos relativos */
+    width: 100%;
+    max-width: 960px;
+    margin: 0 auto;
+}
+
+header h1 {
+    font-size: 2rem; /* Define o tamanho da fonte como 2rem */
+    font-weight: 400; /* Define o peso da fonte como normal (não negrito) */
+    margin-bottom: 3rem; /* Adiciona margem inferior de 3rem */
+    text-align: center; /* Centraliza o texto horizontalmente */
+}
+
+#theme-toggle {
+    position: fixed; /* Fixa no canto da tela */
+    top: 1rem; /* distância do topo */
+    right: 1rem; /* distância da direita */
+    background-color: rgba(0, 0, 0, 0.7); /* fundo escuro */
+    color: #fff; /* texto em branco */
+    border: 1px solid rgba(255, 255, 255, 0.25); /* borda suave */
+    border-radius: 999px; /* pílula */
+    padding: 0.5rem 1rem;
+    cursor: pointer;
+    z-index: 999;
+    transition: background-color 0.2s ease, transform 0.2s ease;
+}
+
+#theme-toggle:hover {
+    background-color: rgba(255, 255, 255, 0.1);
+    transform: translateY(-1px);
+}
+
+.light-theme #theme-toggle {
+    background-color: rgba(255, 255, 255, 0.85);
+    color: #141414;
+    border: 1px solid rgba(20, 20, 20, 0.2);
+}
+
+.profiles {
+    display: flex; /* Define o layout como flexbox */
+    gap: 2rem; /* Define o espaço entre os itens flex como 2rem */
+    flex-wrap: wrap; /* Permite que os itens quebrem para a próxima linha se necessário */
+    justify-content: center; /* Centraliza os itens horizontalmente */
+    list-style: none; /* Remove marcadores da lista */
+    padding: 0; /* Remove preenchimento padrão */
+    margin: 0; /* Remove margem padrão */
+}
+
+.profile {
+    display: flex; /* Define o layout como flexbox */
+    flex-direction: column; /* Organiza os itens filhos em uma coluna */
+    align-items: center; /* Centraliza os itens horizontalmente */
+    cursor: pointer; /* Muda o cursor para pointer ao passar o mouse */
+    transition: transform 0.3s ease, border-color 0.3s ease, background-color 0.3s ease; /* Adiciona transição suave */
+    padding: 1rem; /* Adiciona preenchimento de 1rem em todos os lados */
+    border-radius: 8px; /* Arredonda os cantos com raio de 8px */
+    list-style: none; /* Remove marcadores da lista */
+    background-color: var(--profile-bg);
+}
+
+.profile:hover {
+    transform: scale(1.05); /* Aumenta o tamanho do elemento em 5% no hover */
+    background-color: transparent; /* Remove cor de fundo ao passar mouse */
+}
+
+.profile:hover img {
+    border-color: var(--accent); /* Muda a cor da borda para cor de destaque no hover */
+}
+
+.profile ul {
+    display: flex; /* Define o layout como flexbox */
+    flex-direction: column; /* Organiza os itens filhos em uma coluna */
+    align-items: center; /* Centraliza os itens horizontalmente */
+    list-style: none; /* Remove marcadores da lista não ordenada */
+    padding: 0; /* Remove preenchimento */
+    margin: 0; /* Remove margem */
+    width: 100%; /* Largura total */
+}
+
+.profile ol li {
+    list-style: none; /* Remove marcadores dos itens da lista */
+    text-align: center; /* Centraliza o texto */
+}
+
+.profile img {
+    width: 150px; /* Define a largura da imagem como 150px */
+    height: 150px; /* Define a altura da imagem como 150px */
+    border-radius: 50%; /* Torna a imagem circular */
+    object-fit: cover; /* Ajusta a imagem para cobrir o espaço sem distorcer */
+    border: 3px solid transparent; /* Adiciona borda transparente de 3px */
+    transition: border-color 0.3s ease; /* Adiciona transição suave para border-color */
+}
+
+.profile:hover {
+    transform: scale(1.05); /* Aumenta o tamanho do elemento em 5% no hover */
+}
+
+.profile:hover img {
+    border-color: #e50914; /* Muda a cor da borda para vermelho Netflix no hover */
+}
+
+.profile p {
+    margin-top: 0.5rem; /* Adiciona margem superior de 0.5rem */
+    font-size: 1.1rem; /* Define o tamanho da fonte como 1.1rem */
+    text-align: center; /* Centraliza o texto horizontalmente */
+}
+
+/* Responsividade */
+@media (max-width: 480px) { /* Dispositivos móveis pequenos (celulares) */
+    main {
+        padding: 1rem; /* Reduz o preenchimento para telas pequenas */
+    }
+    header h1 {
+        font-size: 1.2rem; /* Reduz ainda mais o tamanho da fonte */
+        margin-bottom: 2rem; /* Reduz a margem inferior */
+    }
+    .profiles {
+        gap: 0.5rem; /* Reduz o espaço entre perfis */
+    }
+    .profile {
+        padding: 0.5rem; /* Reduz o preenchimento dos perfis */
+    }
+    .profile img {
+        width: 100px; /* Reduz a largura da imagem */
+        height: 100px; /* Reduz a altura da imagem */
+    }
+    .profile p {
+        font-size: 1rem; /* Reduz o tamanho da fonte do texto */
+    }
+}
+
+@media (max-width: 768px) { /* Tablets e celulares maiores */
+    main {
+        padding: 1.5rem; /* Ajusta o preenchimento */
+    }
+    header h1 {
+        font-size: 1.5rem; /* Reduz o tamanho da fonte */
+        margin-bottom: 2.5rem; /* Ajusta a margem inferior */
+    }
+    .profiles {
+        gap: 1rem; /* Reduz o espaço entre os itens */
+    }
+    .profile img {
+        width: 120px; /* Reduz a largura da imagem */
+        height: 120px; /* Reduz a altura da imagem */
+    }
+    .profile p {
+        font-size: 1rem; /* Ajusta o tamanho da fonte */
+    }
+}
+
+@media (max-width: 1024px) { /* Tablets e laptops pequenos */
+    main {
+        padding: 2rem; /* Mantém preenchimento padrão */
+    }
+    header h1 {
+        font-size: 1.8rem; /* Ajusta o tamanho da fonte */
+        margin-bottom: 2.5rem; /* Ajusta a margem */
+    }
+    .profiles {
+        gap: 1.5rem; /* Ajusta o espaço entre perfis */
+    }
+    .profile img {
+        width: 140px; /* Ajusta a largura da imagem */
+        height: 140px; /* Ajusta a altura da imagem */
+    }
+}
+
+@media (min-width: 1025px) { /* Desktops e telas maiores */
+    /* Estilos padrão já aplicados acima */
+}
